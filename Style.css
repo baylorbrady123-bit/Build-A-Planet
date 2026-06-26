@@ -1,0 +1,543 @@
+/* =========================
+   GOOGLE FONT
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:
+    radial-gradient(circle at top,#1d3557,#090b16 60%);
+
+    color:white;
+    overflow-x:hidden;
+    min-height:100vh;
+}
+
+/* =========================
+   STARS
+========================= */
+
+.stars{
+
+    position:fixed;
+    inset:0;
+
+    background-image:
+    radial-gradient(white 1px,transparent 1px);
+
+    background-size:50px 50px;
+
+    opacity:.35;
+
+    animation:starsMove 120s linear infinite;
+
+    z-index:-5;
+}
+
+@keyframes starsMove{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(-500px);
+
+    }
+
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+
+    text-align:center;
+
+    padding:40px 20px;
+
+}
+
+header h1{
+
+    font-size:3rem;
+
+    margin-bottom:10px;
+
+}
+
+header p{
+
+    opacity:.8;
+
+}
+
+/* =========================
+   MAIN
+========================= */
+
+main{
+
+    width:95%;
+
+    max-width:1500px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:400px 1fr;
+
+    gap:40px;
+
+}
+
+/* =========================
+   PANELS
+========================= */
+
+.controls,
+.reportCard{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 0 25px rgba(0,0,0,.35);
+
+}
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls h2{
+
+    margin-bottom:20px;
+
+}
+
+.controls label{
+
+    display:flex;
+
+    flex-direction:column;
+
+    margin-bottom:18px;
+
+    font-size:.95rem;
+
+}
+
+.controls input,
+.controls select{
+
+    margin-top:8px;
+
+    border:none;
+
+    border-radius:10px;
+
+    padding:10px;
+
+    background:#182238;
+
+    color:white;
+
+}
+
+.controls input[type=color]{
+
+    padding:4px;
+
+    height:45px;
+
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.buttons{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:12px;
+
+    margin-top:20px;
+
+}
+
+button{
+
+    cursor:pointer;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:14px;
+
+    background:#2d6cdf;
+
+    color:white;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 0 20px #4da3ff;
+
+}
+
+/* =========================
+   VIEWER
+========================= */
+
+.viewer{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.planetScene{
+
+    width:100%;
+
+    height:700px;
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* =========================
+   SUN GLOW
+========================= */
+
+#sunGlow{
+
+    width:650px;
+
+    height:650px;
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:radial-gradient(circle,#ffd54f22,#00000000);
+
+    filter:blur(20px);
+
+}
+
+/* =========================
+   PLANET
+========================= */
+
+#planet{
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:#4caf50;
+
+    box-shadow:
+    0 0 50px rgba(76,175,80,.7);
+
+    transition:.35s;
+
+    animation:rotatePlanet 32s linear infinite;
+
+}
+
+#planet::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    pointer-events:none;
+    box-shadow:0 0 120px rgba(255,255,255,0.08);
+}
+
+/* =========================
+   PLANET SHADING
+========================= */
+
+#planet::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle at 30% 30%,
+
+    rgba(255,255,255,.35),
+
+    transparent 40%),
+
+    radial-gradient(circle at bottom right,
+
+    rgba(0,0,0,.45),
+
+    transparent 60%);
+
+}
+
+/* =========================
+   CLOUDS
+========================= */
+
+#clouds{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(circle at 30% 40%,white 6%,transparent 8%),
+
+    radial-gradient(circle at 60% 30%,white 7%,transparent 9%),
+
+    radial-gradient(circle at 65% 70%,white 6%,transparent 8%);
+
+    opacity:.35;
+
+    animation:cloudDrift 28s linear infinite;
+
+}
+
+/* =========================
+   RINGS
+========================= */
+
+#ring{
+
+    position:absolute;
+
+    width:340px;
+
+    height:80px;
+
+    border:8px solid rgba(255,255,255,.45);
+
+    border-radius:50%;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%) rotate(-20deg);
+
+    display:none;
+
+}
+
+/* =========================
+   MOONS
+========================= */
+
+#moonContainer{
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    animation:orbit 18s linear infinite;
+
+    pointer-events:none;
+
+}
+
+.moon{
+
+    width:30px;
+
+    height:30px;
+
+    background:#ddd;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    top:-10px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    box-shadow:0 0 15px white;
+
+    animation:moonPulse 6s ease-in-out infinite alternate;
+
+    border-radius:50%;
+
+    position:absolute;
+
+    top:-10px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    box-shadow:0 0 15px white;
+
+}
+
+@keyframes orbit{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes rotatePlanet{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes cloudDrift{
+    0%{transform:translateX(0);}    
+    50%{transform:translateX(14px);}    
+    100%{transform:translateX(0);}    
+}
+
+@keyframes moonPulse{
+    from{transform:translateX(-50%) scale(1);}
+    to{transform:translateX(-50%) scale(1.08);}
+}
+
+/* =========================
+   REPORT
+========================= */
+
+.report{
+
+    width:95%;
+
+    max-width:1400px;
+
+    margin:60px auto;
+
+}
+
+.report h2{
+
+    margin-bottom:20px;
+
+}
+
+.reportCard p{
+
+    margin:12px 0;
+
+    line-height:1.6;
+
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    text-align:center;
+
+    padding:35px;
+
+    opacity:.7;
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1000px){
+
+main{
+
+grid-template-columns:1fr;
+
+}
+
+.planetScene{
+
+height:500px;
+
+}
+
+}

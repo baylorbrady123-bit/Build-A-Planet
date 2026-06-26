@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stars"></div>
+
+<header>
+    <h1>🌍 Planet Builder</h1>
+    <p>Create your own world!</p>
+</header>
+
+<main>
+
+    <section class="controls">
+
+        <h2>Planet Settings</h2>
+
+        <label>
+            Planet Name
+            <input type="text" id="planetName" placeholder="Enter planet name">
+        </label>
+
+        <label>
+            Planet Color
+            <input type="color" id="planetColor" value="#4caf50">
+        </label>
+
+        <label>
+            Planet Size
+            <input type="range" id="planetSize" min="150" max="350" value="220">
+        </label>
+
+        <label>
+            Water Amount
+            <input type="range" id="water" min="0" max="100" value="50">
+        </label>
+
+        <label>
+            Vegetation
+            <input type="range" id="vegetation" min="0" max="100" value="50">
+        </label>
+
+        <label>
+            Mountains
+            <input type="range" id="mountains" min="0" max="100" value="50">
+        </label>
+
+        <label>
+            Atmosphere
+            <input type="range" id="atmosphere" min="0" max="100" value="50">
+        </label>
+
+        <label>
+            Temperature
+            <input type="range" id="temperature" min="-100" max="150" value="20">
+        </label>
+
+        <label>
+            Number of Moons
+            <input type="range" id="moons" min="0" max="5" value="1">
+        </label>
+
+        <label>
+            Rings
+            <select id="rings">
+                <option>No</option>
+                <option>Yes</option>
+            </select>
+        </label>
+
+        <label>
+            Star Type
+            <select id="starType">
+                <option>Yellow Star</option>
+                <option>Red Dwarf</option>
+                <option>Blue Giant</option>
+                <option>White Star</option>
+                <option>Binary Stars</option>
+            </select>
+        </label>
+
+        <label>
+            Life
+            <select id="life">
+                <option>None</option>
+                <option>Plants</option>
+                <option>Animals</option>
+                <option>Intelligent Civilization</option>
+            </select>
+        </label>
+
+        <div class="buttons">
+
+            <button id="randomPlanet">
+                🎲 Random Planet
+            </button>
+
+            <button id="resetPlanet">
+                🔄 Reset
+            </button>
+
+            <button id="savePlanet">
+                💾 Save
+            </button>
+
+            <button id="downloadPlanet">
+                📷 Download
+            </button>
+
+        </div>
+
+    </section>
+
+    <section class="viewer">
+
+        <div class="planetScene">
+
+            <div id="sunGlow"></div>
+
+            <div id="planet">
+
+                <div id="clouds"></div>
+                <div id="ring"></div>
+
+            </div>
+
+            <div id="moonContainer"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<section class="report">
+
+    <h2>Planet Report</h2>
+
+    <div class="reportCard">
+
+        <p><strong>Name:</strong> <span id="reportName">Unnamed Planet</span></p>
+
+        <p><strong>Gravity:</strong> <span id="reportGravity">1.0g</span></p>
+
+        <p><strong>Temperature:</strong> <span id="reportTemp">20°C</span></p>
+
+        <p><strong>Atmosphere:</strong> <span id="reportAtmosphere">Normal</span></p>
+
+        <p><strong>Life:</strong> <span id="reportLife">None</span></p>
+
+        <p><strong>Moons:</strong> <span id="reportMoons">1</span></p>
+
+        <p><strong>Star:</strong> <span id="reportStar">Yellow Star</span></p>
+
+        <p><strong>Habitability:</strong> <span id="reportHabitability">75%</span></p>
+
+        <p><strong>Description:</strong></p>
+
+        <p id="description">
+            This planet has the potential to support life and may become home to a thriving civilization.
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>Planet Builder • Design Your Own World</p>
+    <p>© 2026 Planet Builder</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
